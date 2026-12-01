@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         body = GetComponentInChildren<PlayerBody>();
-        Cursor.lockState = CursorLockMode.Locked;
+        
     }
 
     // Update is called once per frame
@@ -48,6 +48,11 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void HandleMouse()
     {
+        if (LoadingManager.currentLevelName == "MainMenu")
+            Cursor.lockState = CursorLockMode.None;
+        else
+            Cursor.lockState = CursorLockMode.Locked;
+
         //get the mouse value reference
         Vector2 mouse = InputManager.Instance.MousePos;
 

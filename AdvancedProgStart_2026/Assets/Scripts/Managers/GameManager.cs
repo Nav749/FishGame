@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -40,12 +41,15 @@ public class GameManager : MonoBehaviour
     public PlayerBody ManFisher => manFisher;
 
     [SerializeField] private string[] levelNames;
+    [SerializeField] private string mainMenu;
+
+    public LoadScreen loadScreen;
 
     private void Start()
     {
         manFisher = manFisherGO.GetComponent<PlayerBody>();
 
-        StartCoroutine(LoadingManager.LoadLevel(levelNames[0]));
+        MainMenu();
     }
 
     public void LevelComplete()
@@ -64,5 +68,15 @@ public class GameManager : MonoBehaviour
         manFisherGO.transform.position = Vector3.zero;
         manFisher.transform.rotation = Quaternion.identity;
         GameEvents.RaiseGameReset();
+    }
+
+    public void StartGame()
+    {
+        StartCoroutine(LoadingManager.LoadLevel(levelNames[0]));
+    }
+
+    public void MainMenu()
+    {
+        StartCoroutine(LoadingManager.LoadLevel(mainMenu));
     }
 }

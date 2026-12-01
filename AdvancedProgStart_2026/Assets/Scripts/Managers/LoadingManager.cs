@@ -14,6 +14,9 @@ public static class LoadingManager
 
         GameManager.Instance.ManFisherGo.SetActive(false);
 
+        GameManager.Instance.loadScreen.gameObject.SetActive(true);
+        yield return GameManager.Instance.loadScreen.FakeLoad();
+
         if (!string.IsNullOrEmpty(currentLevelName))
         {
             AsyncOperation unload = SceneManager.UnloadSceneAsync(currentLevelName);
@@ -32,6 +35,7 @@ public static class LoadingManager
 
         GameManager.Instance.ManFisherGo.transform.position = Vector3.zero;
         GameManager.Instance.ManFisherGo.SetActive(true);
+        GameManager.Instance.loadScreen.gameObject.SetActive(false);
 
         currentLevelName = levelName;
         isLoading = true;
