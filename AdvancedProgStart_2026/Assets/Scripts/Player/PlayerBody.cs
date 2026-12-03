@@ -89,7 +89,7 @@ public class PlayerBody : MonoBehaviour
         GameEvents.OnGameReset -= GameReset;
     }
 
-    private void GameReset()
+    public void GameReset()
     {
         activeGrapple = false;
         health = maxHealth;
@@ -98,6 +98,7 @@ public class PlayerBody : MonoBehaviour
         StatManager.Instance.ResetStats();
         mesh.SetActive(true);
         playerSounds.GameReset();
+        StartCoroutine(UIManager.Instance.UpdateHealth(0f, 1f, 0.1f));
     }
 
     private void Update()
@@ -128,6 +129,7 @@ public class PlayerBody : MonoBehaviour
             rb.linearVelocity += moveDir;
 
             anim.SetFloat("Speed", moveDir.magnitude);
+            UIManager.Instance.UpdateSpeed(Mathf.Round(moveDir.magnitude * 100f) / 10f);
 
             if (moveDir.magnitude > 1.25f && !zoom.isPlaying)
             {
@@ -303,7 +305,11 @@ public class PlayerBody : MonoBehaviour
 
     public void UpdateHealth(float damage)
     {
+        float oldHeath = health;
+
         health = Mathf.Max(0, health - damage);
+
+        StartCoroutine(UIManager.Instance.UpdateHealth(oldHeath/maxHealth, health/maxHealth , 1f));
     }
 
     private void deathTime()

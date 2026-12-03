@@ -19,6 +19,8 @@ public static class LoadingManager
 
         if (!string.IsNullOrEmpty(currentLevelName))
         {
+            yield return AudioManager.Instance.StartCoroutine(AudioManager.Instance.FadeOut());
+
             AsyncOperation unload = SceneManager.UnloadSceneAsync(currentLevelName);
 
             while (!unload.isDone)
@@ -38,6 +40,8 @@ public static class LoadingManager
         GameManager.Instance.loadScreen.gameObject.SetActive(false);
 
         currentLevelName = levelName;
+
+        AudioManager.Instance.LoadLevelComplete();
         isLoading = true;
     }
 }

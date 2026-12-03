@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -44,6 +45,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string mainMenu;
 
     public LoadScreen loadScreen;
+    public GameOVerScreen gameOverScreen;
+    [SerializeField] GameObject vicScreen;
+    [SerializeField] AudioClip vicSong;
+    [SerializeField] PauseScreen pauseScreen;
 
     private void Start()
     {
@@ -55,19 +60,26 @@ public class GameManager : MonoBehaviour
     public void LevelComplete()
     {
         GameEvents.RaiseGameReset();
+        pauseScreen.CanPause = false;
 
         LoadingManager.currentLevel++;
-        if(LoadingManager.currentLevel < levelNames.Length)
+        if (LoadingManager.currentLevel < levelNames.Length)
         {
             StartCoroutine(LoadingManager.LoadLevel(levelNames[LoadingManager.currentLevel]));
+            pauseScreen.CanPause = true;
+        }
+        else
+        {
+            vicScreen.SetActive(true);
+            manFisherGO.SetActive(false);
+            AudioManager.Instance.LoadLevelComplete(vicSong);
         }
     }
 
     public void PlayerDeath()
     {
-        manFisherGO.transform.position = Vector3.zero;
-        manFisher.transform.rotation = Quaternion.identity;
-        GameEvents.RaiseGameReset();
+        gameOverScreen.gameObject.SetActive(true);
+        pauseScreen.CanPause = false;
     }
 
     public void StartGame()
@@ -78,5 +90,17 @@ public class GameManager : MonoBehaviour
     public void MainMenu()
     {
         StartCoroutine(LoadingManager.LoadLevel(mainMenu));
+        manFisher.GameReset();
+
+        pauseScreen.CanPause = false;
+    }
+
+    public void PlayerRespawn()
+    {
+        manFisherGO.transform.position = Vector3.zero;
+        manFisher.transform.rotation = Quaternion.identity;
+        GameEvents.RaiseGameReset();
+
+        pauseScreen.CanPause = true;
     }
 }

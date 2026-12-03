@@ -50,6 +50,8 @@ public class PlayerController : MonoBehaviour
     {
         if (LoadingManager.currentLevelName == "MainMenu")
             Cursor.lockState = CursorLockMode.None;
+        else if (GameManager.Instance.gameOverScreen.isActiveAndEnabled)
+            Cursor.lockState = CursorLockMode.None;
         else
             Cursor.lockState = CursorLockMode.Locked;
 
