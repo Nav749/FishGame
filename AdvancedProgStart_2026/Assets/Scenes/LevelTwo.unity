@@ -320,6 +320,7 @@ MonoBehaviour:
   - {fileID: 7325859090295751214, guid: 3102e70504e4eea4fb245f091c4a8b42, type: 3}
   - {fileID: 2946080943489768077, guid: 8a286dcda4a9ced4a82318b5acf1bbc7, type: 3}
   - {fileID: 8806660602196257256, guid: b95c8d64293597c42ba289aa60cd8228, type: 3}
+  levelMusic: {fileID: 8300000, guid: 52be84f5f7b0dd947a700e26e3232d33, type: 3}
 --- !u!136 &162943633
 CapsuleCollider:
   m_ObjectHideFlags: 0

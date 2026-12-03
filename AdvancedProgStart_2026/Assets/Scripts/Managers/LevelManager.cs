@@ -9,6 +9,9 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private List<GameObject> enemyWaves;
     private Queue<GameObject> waves;
 
+    [SerializeField] AudioClip levelMusic;
+    public AudioClip LevelMusic => levelMusic;
+
     private bool progressLevel;
     GameObject waveOfEnemies;
 

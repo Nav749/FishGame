@@ -852,7 +852,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1590040153}
   - component: {fileID: 1590040152}
-  - component: {fileID: 1590040151}
   - component: {fileID: 1590040154}
   - component: {fileID: 1590040155}
   m_Layer: 0
@@ -862,14 +861,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &1590040151
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1590040150}
-  m_Enabled: 1
 --- !u!20 &1590040152
 Camera:
   m_ObjectHideFlags: 0
@@ -1043,7 +1034,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7515259361732109991, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
       propertyPath: maxHealth
-      value: 100
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7515259361732109991, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
       propertyPath: cubesPerAxis
@@ -1096,10 +1087,26 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1137563721667717670, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1655673839}
+    - targetCorrespondingSourceObject: {fileID: 1137563721667717670, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1655673840}
+    - targetCorrespondingSourceObject: {fileID: 1137563721667717670, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1655673841}
   m_SourcePrefab: {fileID: 100100000, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
 --- !u!1 &1655673831 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1137563721667717670, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
+  m_PrefabInstance: {fileID: 1655673830}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1655673832 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 9108396199783941081, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
+  m_PrefabInstance: {fileID: 1655673830}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1655673833 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4826107390981369742, guid: 686a80c6da7b8114caf515df988b8b9a, type: 3}
   m_PrefabInstance: {fileID: 1655673830}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1655673835 stripped
@@ -1156,6 +1163,33 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!81 &1655673840
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1655673831}
+  m_Enabled: 1
+--- !u!114 &1655673841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1655673831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e0a6c2f85e63d945ab41d51352e8390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PLayerSounds
+  swordSource: {fileID: 1655673832}
+  deathSource: {fileID: 1655673833}
+  swordClips:
+  - {fileID: 8300000, guid: 8796725907d4eb447a6e45cc9c2a847a, type: 3}
+  - {fileID: 8300000, guid: 4073b590d90d8f44390e51e9c315635b, type: 3}
+  - {fileID: 8300000, guid: 7e8d17955154ca0468ddb5cbcfd48d3d, type: 3}
+  deathClip: {fileID: 8300000, guid: 50c47f48186a5d9408653f638187c69e, type: 3}
 --- !u!1 &1727603382
 GameObject:
   m_ObjectHideFlags: 0

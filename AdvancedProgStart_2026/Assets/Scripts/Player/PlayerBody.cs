@@ -58,6 +58,8 @@ public class PlayerBody : MonoBehaviour
     [SerializeField] private float force = 300f;
     [SerializeField] private float radius = 2f;
 
+    PLayerSounds playerSounds;
+
     #endregion
 
     private void Awake()
@@ -74,6 +76,7 @@ public class PlayerBody : MonoBehaviour
         handler = GetComponentInChildren<ManFisherAnimEventHandler>();
         handler.player = this;
         mesh = this.transform.GetChild(0).gameObject;
+        playerSounds = GetComponent<PLayerSounds>();
     }
 
     private void OnEnable()
@@ -94,6 +97,7 @@ public class PlayerBody : MonoBehaviour
         canMove = true;
         StatManager.Instance.ResetStats();
         mesh.SetActive(true);
+        playerSounds.GameReset();
     }
 
     private void Update()
@@ -119,7 +123,6 @@ public class PlayerBody : MonoBehaviour
 
             //move the player by angle to move, move speed, the speedBoost, and fixed delta time
             Vector3 moveDir = new Vector3(relativeAngle.x, 0, relativeAngle.z) * moveSpeed * StatManager.Instance.SpeedBoost * Time.fixedDeltaTime;
-            Debug.Log(moveDir);
 
             //Add movement to velocity to converse momentum
             rb.linearVelocity += moveDir;
@@ -153,6 +156,7 @@ public class PlayerBody : MonoBehaviour
             s.transform.rotation = turret.transform.rotation;
             s.gameObject.SetActive(true);
             slash.Play();
+            playerSounds.PlaySword();
 
             if(g != null)
             {
@@ -291,6 +295,7 @@ public class PlayerBody : MonoBehaviour
     {
         isDead = true;
         canMove = false;
+        playerSounds.PlayDeath();
         deathTime();
         yield return new WaitForSeconds(7);
         GameManager.Instance.PlayerDeath();
