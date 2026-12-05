@@ -220,6 +220,7 @@ public class PlayerBody : MonoBehaviour
             g.UpdateStartPoint(fireLocation);
             g.UpdateBody(this);
             g.StartGrapple();
+            playerSounds.PlayGrapple();
         }
     }
 

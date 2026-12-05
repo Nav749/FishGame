@@ -4,9 +4,10 @@ using System.Collections.Generic;
 
 public class PLayerSounds : MonoBehaviour
 {
-    [SerializeField] AudioSource swordSource, deathSource;
+    [SerializeField] AudioSource swordSource, deathSource, grappleSource;
     [SerializeField] AudioClip[] swordClips;
     [SerializeField] AudioClip deathClip;
+    [SerializeField] AudioClip grappleClip;
 
     public void PlaySword()
     {
@@ -19,6 +20,12 @@ public class PLayerSounds : MonoBehaviour
         deathSource.clip = deathClip;
         deathSource.pitch = Random.Range(0.9f, 1.1f);
         deathSource.Play();
+    }
+
+    public void PlayGrapple()
+    {
+        grappleSource.clip = grappleClip;
+        grappleSource.Play();
     }
 
     public void GameReset()
