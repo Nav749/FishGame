@@ -94,8 +94,7 @@ public class Fisher : EnemyBase
             CurrentState.CheckTransitions(playerTransform, this.transform);
             CurrentState.UpdateBehavior(playerTransform, this.transform);
         }
-
-        //text.text = CurrentState.ToString();
+        
     }
 
     public IEnumerator FireBullet(float time)
@@ -142,6 +141,37 @@ public class Fisher : EnemyBase
 
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, speed * Time.fixedDeltaTime);
         }
+    }
+
+    public void StartAnimation()
+    {
+        agent.isStopped = true;
+        agent.updatePosition = false;
+    }
+
+    public void ResetAgent()
+    {
+        GetComponent<Animator>().enabled = false;
+
+        agent.updatePosition = true;
+
+        if (!agent.Warp(transform.position))
+        {
+            Debug.LogError("Failed to warp agent!");
+            return;
+        }
+
+        agent.isStopped = false;
+
+        agent.ResetPath();
+        agent.SetDestination(playerTransform.position);
+
+        StartCoroutine(CheckAgent());
+    }
+
+    private IEnumerator CheckAgent()
+    {
+        yield return new WaitUntil(() => !agent.pathPending);
     }
 
     private Vector3 CalculateLaunch(Vector3 startPoint, Vector3 endPoint, float trajectoryHeight)

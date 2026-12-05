@@ -52,10 +52,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   user: 0
-  grappleDistance: 25
+  grappleDistance: 60
   grappleDelay: 0.1
   overshootYAxis: 0
-  crosshair: {fileID: 0}
   grapplingCd: 1
 --- !u!120 &1947343835377287973
 LineRenderer:

@@ -33,7 +33,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.2, y: 1.2, z: -41.39}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 436520217565540973}
   - {fileID: 2478115100882285621}
@@ -180,18 +180,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f972e9e5b723ab46bdf039304652665, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fisher
-  maxHealth: 1
+  maxHealth: 4000
   meeleeProp:
-    speed: 3
-    rotSpeed: 2
+    speed: 50
+    rotSpeed: 5
     hurtbox: {fileID: 4271076202909822873, guid: 3b6cb298ff596c74d824ec9ae37d4072, type: 3}
-    waitTime: 2
+    waitTime: 4
   chaseProp:
-    speed: 3
-    rotSpeed: 2
+    speed: 50
+    rotSpeed: 10
   grappleProp:
-    speed: 3
-    rotSpeed: 2
+    speed: 50
+    rotSpeed: 10
     grapplePrefab: {fileID: 1245588272522384, guid: d932fdd4bbd473d45952fe8e8ffc8da1, type: 3}
     waitTime: 0
   FireLocation: {fileID: 18929751616113912}

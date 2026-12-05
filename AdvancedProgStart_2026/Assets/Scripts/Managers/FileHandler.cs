@@ -14,7 +14,7 @@ public class SaveData
 public class FileHandler
 {
     public enum SaveType { PlayerPrefs, Binary, Json}
-    static public SaveType type = SaveType.PlayerPrefs;
+    static public SaveType type = SaveType.Json;
 
     static string binaryPath = Application.persistentDataPath + "/Manfisher.dat";
     static string jsonPath = Application.persistentDataPath + "/Manfisher.json";

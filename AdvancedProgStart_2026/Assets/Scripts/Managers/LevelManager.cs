@@ -15,6 +15,9 @@ public class LevelManager : MonoBehaviour
     private bool progressLevel;
     GameObject waveOfEnemies;
 
+    [SerializeField] bool bossLevel;
+    [SerializeField] Animator mackerelmore;
+
     private void Awake()
     {
         if (instance)
@@ -50,6 +53,7 @@ public class LevelManager : MonoBehaviour
         if(waves.Count == 0)
         {
             progressLevel = true;
+            if (bossLevel) mackerelmore.SetTrigger("DONE");
             return;
         }
         GameObject wave = waves.Dequeue();

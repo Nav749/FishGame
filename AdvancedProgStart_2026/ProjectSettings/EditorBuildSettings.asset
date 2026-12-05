@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 758ff9320bc17ac439207be29a48d896
+  - enabled: 1
+    path: Assets/Scenes/Boss.unity
+    guid: 840d824cba8f6db4489dea54bb405a5c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 9565deaf77f0be34ab20a9fc24182103, type: 3}
   m_UseUCBPForAssetBundles: 0

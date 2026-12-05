@@ -41,9 +41,6 @@ public class ChaseState : FSMState
 
     public override void UpdateBehavior(Transform player, Transform npc)
     {
-        float xVal = Random.Range(-5f, 5f);
-        float zVal = Random.Range(-5f, 5f);
-        Vector3 dest = new Vector3(player.position.x + xVal, player.position.y, player.position.z + zVal);
-        agent.destination = dest;
+        agent.SetDestination(player.position);
     }
 }
