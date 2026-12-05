@@ -7,7 +7,7 @@ using UnityEngine.AI;
 public class PatrolState : FSMState
 {
     NavMeshAgent agent;
-    Transform[] waypoints;
+    new Transform[] waypoints;
     Transform currentWaypoint;
     int counter = 0;
     Flyer flyer;

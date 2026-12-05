@@ -5,7 +5,7 @@ using System.Collections;
 public static class LoadingManager
 {
     public static bool isLoading = false;
-    public static int currentLevel = 0;
+    public static SaveData saveData = new SaveData();
     public static string currentLevelName;
 
     public static IEnumerator LoadLevel(string levelName)
@@ -19,7 +19,8 @@ public static class LoadingManager
 
         if (!string.IsNullOrEmpty(currentLevelName))
         {
-            yield return AudioManager.Instance.StartCoroutine(AudioManager.Instance.FadeOut());
+            if (levelName != "MainMenu")
+                yield return AudioManager.Instance.StartCoroutine(AudioManager.Instance.FadeOut());
 
             AsyncOperation unload = SceneManager.UnloadSceneAsync(currentLevelName);
 
@@ -36,12 +37,15 @@ public static class LoadingManager
         SceneManager.SetActiveScene(SceneManager.GetSceneByName(levelName));
 
         GameManager.Instance.ManFisherGo.transform.position = Vector3.zero;
-        GameManager.Instance.ManFisherGo.SetActive(true);
         GameManager.Instance.loadScreen.gameObject.SetActive(false);
 
         currentLevelName = levelName;
 
-        AudioManager.Instance.LoadLevelComplete();
+        if (levelName != "MainMenu")
+        {
+            GameManager.Instance.ManFisherGo.SetActive(true);
+            AudioManager.Instance.LoadLevelComplete();
+        }
         isLoading = true;
     }
 }

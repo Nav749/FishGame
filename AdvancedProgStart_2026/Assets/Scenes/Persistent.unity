@@ -1472,9 +1472,9 @@ GameObject:
   - component: {fileID: 1278937433}
   - component: {fileID: 1278937432}
   - component: {fileID: 1278937431}
+  - component: {fileID: 1278937436}
   - component: {fileID: 1278937435}
   - component: {fileID: 1278937434}
-  - component: {fileID: 1278937436}
   m_Layer: 0
   m_Name: John Manager
   m_TagString: Untagged
@@ -1504,6 +1504,7 @@ MonoBehaviour:
   gameOverScreen: {fileID: 1011751989}
   vicScreen: {fileID: 362522648}
   vicSong: {fileID: 8300000, guid: 527dc488173b3be498407ea5b51a5720, type: 3}
+  mainMenuMusic: {fileID: 8300000, guid: 566196df9f9ca454fb9135bb17898ec5, type: 3}
   pauseScreen: {fileID: 1278937436}
 --- !u!4 &1278937430
 Transform:
@@ -1513,8 +1514,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1278937428}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 53.72239, y: 0, z: 2.21833}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2907,13 +2908,13 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1590040153}
-  - {fileID: 1655673830}
   - {fileID: 1278937430}
+  - {fileID: 1655673830}
   - {fileID: 1844977132}
   - {fileID: 1997046282}
   - {fileID: 1146422981}
   - {fileID: 1727603387}
+  - {fileID: 1598720158}
   - {fileID: 1011751988}
   - {fileID: 362522653}
-  - {fileID: 1598720158}
   - {fileID: 1948087353}

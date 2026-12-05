@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 public class FleeState : FSMState
 {
     NavMeshAgent agent;
-    Transform[] waypoints;
+    new Transform[] waypoints;
     Transform currentWaypoint;
     FleeProp fleeProp;
     Harpooner harpooner;

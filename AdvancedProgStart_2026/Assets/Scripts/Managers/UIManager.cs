@@ -28,7 +28,7 @@ public class UIManager : MonoBehaviour
         ResetHealth();
     }
 
-    private void ResetHealth()
+    public void ResetHealth()
     {
         value = 1f;
         healthbar.value = value;

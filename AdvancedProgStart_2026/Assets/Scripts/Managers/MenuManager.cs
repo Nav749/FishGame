@@ -1,7 +1,15 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MenuManager: MonoBehaviour
 {
+    [SerializeField] Button continueBttn;
+
+    private void OnEnable()
+    {
+        continueBttn.interactable = FileHandler.SavePresent;
+    }
+
     public void StartGame()
     {
         GameManager.Instance.StartGame();
@@ -9,7 +17,7 @@ public class MenuManager: MonoBehaviour
 
     public void ContinueGame()
     {
-
+        GameManager.Instance.Continue();
     }
 
     public void Options()

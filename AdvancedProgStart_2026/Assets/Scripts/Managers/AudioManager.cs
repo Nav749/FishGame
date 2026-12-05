@@ -11,6 +11,12 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance => instance;
 
     private float masterVol;
+    public float MasterVol { get { return masterVol; } }
+
+    private float musicVol;
+    public float MusicVol { get { return musicVol; } }
+    private float sfxVol;
+    public float SfxVol { get {return sfxVol; } }
     [SerializeField] private AudioMixer mixer;
 
     private void Awake()
@@ -20,7 +26,22 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        mixer.GetFloat("MasterVol", out masterVol);
+        if (PlayerPrefs.HasKey("masterVol"))
+        {
+            masterVol = PlayerPrefs.GetFloat("masterVol");
+            musicVol = PlayerPrefs.GetFloat("musicVol");
+            sfxVol = PlayerPrefs.GetFloat("sfxVol");
+
+            mixer.SetFloat("MasterVol", masterVol);
+            mixer.SetFloat("MusicVol", musicVol);
+            mixer.SetFloat("SFXVol", sfxVol);
+        }
+        else
+        {
+            mixer.GetFloat("MasterVol", out masterVol);
+            mixer.GetFloat("MusicVol", out musicVol);
+            mixer.GetFloat("SFXVol", out sfxVol);
+        }
     }
 
     public void LoadLevelComplete()
@@ -38,6 +59,21 @@ public class AudioManager : MonoBehaviour
             }
             FadeIn();
         }
+    }
+
+    public void SetVolume(float vol1, float vol2, float vol3)
+    {
+        masterVol = vol1;
+        musicVol = vol2;
+        sfxVol = vol3;
+
+        mixer.SetFloat("MasterVol", masterVol);
+        mixer.SetFloat("MusicVol", musicVol);
+        mixer.SetFloat("SFXVol", sfxVol);
+
+        PlayerPrefs.SetFloat("masterVol", masterVol);
+        PlayerPrefs.SetFloat("musicVol", musicVol);
+        PlayerPrefs.SetFloat("sfxVol", sfxVol);
     }
 
     public void LoadLevelComplete(AudioClip clip)

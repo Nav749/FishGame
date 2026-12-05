@@ -98,7 +98,7 @@ public class PlayerBody : MonoBehaviour
         StatManager.Instance.ResetStats();
         mesh.SetActive(true);
         playerSounds.GameReset();
-        StartCoroutine(UIManager.Instance.UpdateHealth(0f, 1f, 0.1f));
+        UIManager.Instance.ResetHealth();
     }
 
     private void Update()
@@ -112,7 +112,7 @@ public class PlayerBody : MonoBehaviour
     private void FixedUpdate()
     {
         if (!canMove) return;
-        Debug.Log("I can move");
+
         if (!activeGrapple)
         {
             //get the relative forward and right of the player and add the inputs

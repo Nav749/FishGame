@@ -13,7 +13,7 @@ public class PauseScreen : MonoBehaviour
     void Update()
     {
         // Old Input Manager version:
-        // if (Input.GetButtonDown("Cancel") && canPause)
+        // if (Input.GetButtonDown("Cancel") && canPause)s
 
         if (pauseAction != null && pauseAction.action.WasPressedThisFrame() && canPause)
         {

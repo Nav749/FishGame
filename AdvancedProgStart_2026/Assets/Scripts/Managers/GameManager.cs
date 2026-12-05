@@ -48,12 +48,13 @@ public class GameManager : MonoBehaviour
     public GameOVerScreen gameOverScreen;
     [SerializeField] GameObject vicScreen;
     [SerializeField] AudioClip vicSong;
-    [SerializeField] PauseScreen pauseScreen;
+    [SerializeField] AudioClip mainMenuMusic;
+    public PauseScreen pauseScreen;
 
     private void Start()
     {
         manFisher = manFisherGO.GetComponent<PlayerBody>();
-
+        LoadingManager.saveData = FileHandler.Load();
         MainMenu();
     }
 
@@ -62,10 +63,11 @@ public class GameManager : MonoBehaviour
         GameEvents.RaiseGameReset();
         pauseScreen.CanPause = false;
 
-        LoadingManager.currentLevel++;
-        if (LoadingManager.currentLevel < levelNames.Length)
+        LoadingManager.saveData.currentLevel++;
+        if (LoadingManager.saveData.currentLevel < levelNames.Length)
         {
-            StartCoroutine(LoadingManager.LoadLevel(levelNames[LoadingManager.currentLevel]));
+            FileHandler.Save(LoadingManager.saveData);
+            StartCoroutine(LoadingManager.LoadLevel(levelNames[LoadingManager.saveData.currentLevel]));
             pauseScreen.CanPause = true;
         }
         else
@@ -73,6 +75,7 @@ public class GameManager : MonoBehaviour
             vicScreen.SetActive(true);
             manFisherGO.SetActive(false);
             AudioManager.Instance.LoadLevelComplete(vicSong);
+            FileHandler.ClearSaveData();
         }
     }
 
@@ -84,14 +87,25 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
-        StartCoroutine(LoadingManager.LoadLevel(levelNames[0]));
+        FileHandler.ClearSaveData();
+        LoadingManager.saveData.currentLevel = 0;
+
+        StartCoroutine(LoadingManager.LoadLevel(levelNames[LoadingManager.saveData.currentLevel]));
+        pauseScreen.CanPause = true;
+    }
+
+    public void Continue()
+    {
+        StartCoroutine(LoadingManager.LoadLevel(levelNames[LoadingManager.saveData.currentLevel]));
+        pauseScreen.CanPause = true;
     }
 
     public void MainMenu()
     {
         StartCoroutine(LoadingManager.LoadLevel(mainMenu));
+        AudioManager.Instance.LoadLevelComplete(mainMenuMusic);
         manFisher.GameReset();
-
+        manFisherGO.SetActive(false);
         pauseScreen.CanPause = false;
     }
 
