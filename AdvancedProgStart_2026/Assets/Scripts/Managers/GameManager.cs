@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject vicScreen;
     [SerializeField] AudioClip vicSong;
     [SerializeField] AudioClip mainMenuMusic;
+    [SerializeField] AudioSource gameOverSFX;
     public PauseScreen pauseScreen;
 
     private void Start()
@@ -82,6 +83,7 @@ public class GameManager : MonoBehaviour
     public void PlayerDeath()
     {
         gameOverScreen.gameObject.SetActive(true);
+        gameOverSFX.Play();
         pauseScreen.CanPause = false;
     }
 
