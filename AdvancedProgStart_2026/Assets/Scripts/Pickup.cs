@@ -6,12 +6,14 @@ public class Pickup : MonoBehaviour
     [SerializeField] float rotationSpeed;
     [SerializeField] ParticleSystem particle;
     private ParticleSystem.MainModule main;
+    [SerializeField] AudioSource source;
 
     private void Start()
     {
         main = particle.main;
         particle.Play();
         main.loop = true;
+        source.Play();
     }
 
     private void Update()
