@@ -12,6 +12,8 @@ public class LevelManager : MonoBehaviour
     [SerializeField] AudioClip levelMusic;
     public AudioClip LevelMusic => levelMusic;
 
+    [SerializeField] AudioSource progress;
+
     private bool progressLevel;
     GameObject waveOfEnemies;
 
@@ -54,6 +56,7 @@ public class LevelManager : MonoBehaviour
         {
             progressLevel = true;
             if (bossLevel) mackerelmore.SetTrigger("DONE");
+            progress.Play();
             return;
         }
         GameObject wave = waves.Dequeue();
