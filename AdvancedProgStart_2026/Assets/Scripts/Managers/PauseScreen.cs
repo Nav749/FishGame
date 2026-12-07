@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PauseScreen : MonoBehaviour
 {
     [SerializeField] private GameObject pauseCanvas;
+    public GameObject PauseCanvas => pauseCanvas;
     private bool canPause = false;
     public bool CanPause { set { canPause = value; } }
     bool isPaused = false;
@@ -27,5 +28,12 @@ public class PauseScreen : MonoBehaviour
         pauseCanvas.SetActive(isPaused);
         //freeze time
         Time.timeScale = isPaused ? 0 : 1;
+    }
+
+    public void MainMenu()
+    {
+        GameManager.Instance.PlayerRespawn();
+        GameManager.Instance.MainMenu();
+        Pause(!isPaused);
     }
 }

@@ -180,7 +180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f972e9e5b723ab46bdf039304652665, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fisher
-  maxHealth: 4000
+  maxHealth: 150
   meeleeProp:
     speed: 50
     rotSpeed: 5

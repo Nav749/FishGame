@@ -68,10 +68,6 @@ public class PlayerBody : MonoBehaviour
         velocity = Vector3.zero;
         health = maxHealth;
         isDead = false;
-    }
-
-    private void Start()
-    {
         cam.Lens.FieldOfView = normalFov;
         handler = GetComponentInChildren<ManFisherAnimEventHandler>();
         handler.player = this;

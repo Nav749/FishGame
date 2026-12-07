@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     //send data ONE DIRECTIONAL to the player
-    private PlayerBody body;
+    [SerializeField] private PlayerBody body;
 
     [Range(150f, 500f), Tooltip("The sens for the camera")]
     [SerializeField] float sens = 200f;
@@ -14,10 +14,14 @@ public class PlayerController : MonoBehaviour
     private float yRotation;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        body = GetComponentInChildren<PlayerBody>();
-        
+        //body = GetComponentInChildren<PlayerBody>();
+
+        //if (body == null)
+        //{
+        //    Debug.LogError("PlayerController: Could not find PlayerBody!");
+        //}
     }
 
     // Update is called once per frame
@@ -60,7 +64,7 @@ public class PlayerController : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
-        else if (GameManager.Instance.gameOverScreen.isActiveAndEnabled)
+        else if (GameManager.Instance.gameOverScreen.isActiveAndEnabled || GameManager.Instance.pauseScreen.PauseCanvas.activeInHierarchy)
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
