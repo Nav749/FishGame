@@ -1,3 +1,4 @@
+using MaykerStudio;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -28,6 +29,12 @@ public class PlayerController : MonoBehaviour
 
     private void HandleInputs()
     {
+        if (InputManager.Instance == null)
+        {
+            Debug.LogError("InputActions is NULL!");
+            return;
+        }
+
         // handle input from the input manager and send that down the line to the player body
         Vector2 move = InputManager.Instance.MoveVector;
         body.UpdateMove(move);
@@ -49,11 +56,20 @@ public class PlayerController : MonoBehaviour
     private void HandleMouse()
     {
         if (LoadingManager.currentLevelName == "MainMenu")
+        {
             Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
         else if (GameManager.Instance.gameOverScreen.isActiveAndEnabled)
+        {
             Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
         else
+        {
             Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
 
         //get the mouse value reference
         Vector2 mouse = InputManager.Instance.MousePos;

@@ -7,7 +7,7 @@ public class InputManager : MonoBehaviour
     public static InputManager Instance { get; private set; }
 
     //Hold our input system asset
-    [SerializeField] private InputActionAsset inputActions;
+    public InputActionAsset inputActions;
 
     private InputActionMap playerMap;
 

@@ -31,17 +31,17 @@ public class AudioManager : MonoBehaviour
             masterVol = PlayerPrefs.GetFloat("masterVol");
             musicVol = PlayerPrefs.GetFloat("musicVol");
             sfxVol = PlayerPrefs.GetFloat("sfxVol");
-
-            mixer.SetFloat("MasterVol", masterVol);
-            mixer.SetFloat("MusicVol", musicVol);
-            mixer.SetFloat("SFXVol", sfxVol);
         }
         else
         {
-            mixer.GetFloat("MasterVol", out masterVol);
-            mixer.GetFloat("MusicVol", out musicVol);
-            mixer.GetFloat("SFXVol", out sfxVol);
+            masterVol = 0f;
+            musicVol = 0f;
+            sfxVol = 20f;
         }
+
+        mixer.SetFloat("MasterVol", masterVol);
+        mixer.SetFloat("MusicVol", musicVol);
+        mixer.SetFloat("SFXVol", sfxVol);
     }
 
     public void LoadLevelComplete()
